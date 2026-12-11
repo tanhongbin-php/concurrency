@@ -3,9 +3,7 @@
 use support\Request;
 use Webman\Route;
 
-$path = config('plugin.thb.concurrency.app.path', '/async');
-
-Route::get($path, function (Request $request) {
+Route::get(config('plugin.thb.concurrency.app.path', '/async'), function (Request $request) {
     $class = $request->get('class', '');
     $method = $request->get('method', '');
     $arguments = $request->get('arguments', []);
